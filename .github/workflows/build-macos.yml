@@ -1,0 +1,48 @@
+name: Build macOS App (Intel & ARM)
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            label: Apple-Silicon-ARM64
+          - arch: x64
+            label: Intel-x64
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps --no-audit --no-fund
+
+      - name: Build web bundle for Electron
+        run: npm run build:electron
+
+      - name: Build macOS DMG & ZIP (${{ matrix.label }})
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: npx electron-builder --mac dmg zip --${{ matrix.arch }} --publish never
+
+      - name: Upload macOS artifact (${{ matrix.label }})
+        uses: actions/upload-artifact@v4
+        with:
+          name: NSPanel-Toolbar-macOS-${{ matrix.label }}
+          path: |
+            release/*.dmg
+            release/*.zip
+          if-no-files-found: error
+          retention-days: 30

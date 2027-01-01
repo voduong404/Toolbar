@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">NSPanel Toolbar</string>
+    <string name="title_activity_main">NSPanel Toolbar</string>
+    <string name="package_name">com.nspanel.toolbar</string>
+    <string name="custom_url_scheme">com.nspanel.toolbar</string>
+</resources>

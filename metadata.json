@@ -1,0 +1,8 @@
+{
+  "name": "Remix captured NSPanel Toolbar",
+  "description": "Thanh công cụ nổi dạng viên thuốc dọc kiểu macOS NSPanel, kéo thả tự do, tự giãn chiều cao theo nội dung và tự động giới hạn trong các cạnh màn hình.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
